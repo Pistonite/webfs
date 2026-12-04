@@ -208,7 +208,7 @@ const fsOpenFileWithFileSystemAccessAPI = async (
         return { description, accept: convertedAccept };
     });
     try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         const output = await (globalThis as any).showOpenFilePicker({
             id,
             excludeAcceptAllOption: types && types.length && disallowWildcard,
@@ -218,6 +218,7 @@ const fsOpenFileWithFileSystemAccessAPI = async (
         const len = output.length;
         const convertedOutput = [];
         for (let i = 0; i < len; i++) {
+            // oxlint-disable-next-line typescript/no-unsafe-argument
             convertedOutput.push(new FsFileStandaloneImplHandleAPI(output[i]));
         }
         return { val: convertedOutput };
@@ -241,7 +242,7 @@ const isFileSystemAccessAPISupportedForStandaloneFileOpen = () => {
     }
     if (
         !("showOpenFilePicker" in globalThis) ||
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         typeof (globalThis as any).showOpenFilePicker !== "function"
     ) {
         return false;
