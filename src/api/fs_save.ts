@@ -35,7 +35,7 @@ interface SaveAsFnOptions {
     autoBom: boolean;
 }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 
 // The following code is vendored from
 // - https://github.com/eligrey/FileSaver.js/blob/master/src/FileSaver.js
@@ -67,6 +67,7 @@ const download = (url: string | URL, name?: string, opts?: SaveAsFnOptions) => {
     xhr.open("GET", url);
     xhr.responseType = "blob";
     xhr.onload = function () {
+        // oxlint-disable-next-line typescript/no-unsafe-argument
         saveAs(xhr.response, name, opts);
     };
     xhr.onerror = function () {
@@ -180,6 +181,7 @@ const saveAs: SaveAsFn = (blob, name?, opts?) => {
     const force = blob.type === "application/octet-stream";
     // adoption note: add any
     const isSafari =
+        // oxlint-disable-next-line typescript/no-unsafe-argument
         /constructor/i.test((globalThis as any).HTMLElement) || (globalThis as any).safari;
     const isChromeIOS = /CriOS\/[\d]+/.test(navigator.userAgent);
 
